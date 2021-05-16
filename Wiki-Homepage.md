@@ -1,1 +1,1 @@
-ブログを作成したい場合は[How to publish your article](https://github.com/jpdsi/blog/wiki/how-to-publish-your-article) のページを確認してください。
+ブログを作成したい場合は[ How to publish your article ](https://github.com/jpdsi/blog/wiki/how-to-publish-your-article) のページを確認してください。
