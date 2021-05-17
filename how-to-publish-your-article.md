@@ -21,6 +21,34 @@ https://docs.opensource.microsoft.com/tools/github/index.html
 
 # Walkthrough to article publication
 
+## If you already have a new repository in hand
+
+もしすでに一回この手順通りに行い手元に新しいデザインの blog レポジトリが手元にある場合は クローンではなくプルしてください。
+
+/blog のフォルダで以下のコマンドを実行します。
+
+```
+git pull 
+```
+
+または以下の手順にしたがってください。
+
+Visual Studio Code 上で [ソース管理] を開きます
+
+![](./how-to-publish-your-article/how-to-publish-your-article_2021-05-17-22-17-54.png)
+
+右上の […] をクリックして、[プル] をクリックします
+
+![](./how-to-publish-your-article/how-to-publish-your-article_2021-05-17-22-18-20.png)
+
+GitHub 上のリポジトリと同期されたことを確認します
+
+念の為以下も行ってください。
+
+```
+git submodule update -i
+```
+
 ## clone the blog
 
 まずはブログ記事をクローンします。
@@ -46,6 +74,13 @@ git clone https://github.com/jpdsi/blog.git
 するとフォルダの下に blog というローカルレポジトリが生成されました。
 
 ![](./how-to-publish-your-article/how-to-publish-your-article_2021-05-16-22-25-51.png)
+
+このレポジトリは別の github レポジトリのフォルダをサブフォルダとして利用しています。
+以下のコマンドを実行してください。
+
+```
+git submodule update -i
+```
 
 ## Check out to your work branch
 
@@ -88,6 +123,18 @@ general を 除いて jpdsi のサポート範囲として 3 つのフォルダ�
 
 ![](./how-to-publish-your-article/how-to-publish-your-article_2021-05-16-22-53-47.png)
 
+## Markdown syntax
+
+markdown についてはインターネット上に情報がたくさんありますため探していただけると幸いです。
+- https://keijirotanabe.github.io/blog/2017/02/04/markdown/
+- https://photo-tea.com/p/hexo-markdown-notation/ など
+
+Ctrl + shift + P でコマンドパレットを開き、\[Open Preview to the Side\] を実行すると、自分のマークダウンファイルのプレビューを右側に表示できます。
+
+こちらを見ながら作業することをおすすめします。
+
+![](./how-to-publish-your-article/how-to-publish-your-article_2021-05-17-22-07-00.png)
+
 ## Points to note when writing articles
 
 注意点:
@@ -106,30 +153,51 @@ general を 除いて jpdsi のサポート範囲として 3 つのフォルダ�
 
 - フッター の免責事項を消す (今のデザインだと自動で追加されるので)
 
-### 画像ファイルパスについて
+### 画像について
 
-仮に frebdump.md を作成したなら、その同一の階層に frebdump という同一のファイル名を作成し、その下に *.png などの形で画像を保存します。
+もし画像を記事内に差し込む場合は、記事のファイル名と同じフォルダーを作成し、その中に画像ファイルの格納をお願いします。
+
+![](./how-to-publish-your-article/how-to-publish-your-article_2021-05-17-22-11-51.png)
+
+仮に frebdump.md に使用する画像を登録したいなら、その同一の階層に frebdump という同一のファイル名を作成し、その下に frebdump-pic.png などの形で画像を保存します。
+
+また、記事に埋め込むときは下記のように記載します。
+\!\[\<説明文\>\]\(./frebdump/frebdump-pic.png)
 
 ![](./how-to-publish-your-article/how-to-publish-your-article_2021-05-16-23-21-04.png)
 
-**必ず画像のファイル名は英数字とハイフンやアンダーバーなどの一部特殊文字のみにする必要があります。**
+**画像のファイル名は英数字とハイフンやアンダーバーなどの一部特殊文字のみにする必要があります。**
 
 ### ヘッダーについて
 
-- title: には日本語、それがページのトップのタイトルになります。
-- date: は公開日を設定してください。
-- tags: については別の記事などを参考にしてください。
+記事の先頭には必ず下記の形式で記事に関する情報の埋め込みをする必要があります。
 
 ```
----
-title: IIS の調査に必要な基本的なログ情報について
-date: 2020-12-07
-tags: 
-  - Internet Information Services
-  - ログ採取
-  - FREBDump
----
+	title: 記事のタイトル
+	date: 日付 (例 : 2019-12-23)
+	tags: 
+	  - タグ
+	  - キーワード的なもの
+  - キーワード的なもの
 ```
+
+- title: には日本語、それがページのトップのタイトルになります。
+- date: は公開日を設定してください。
+- tags: 最初のタグは現在下記の 6 種類のいずれかを設定してください。	キーワード的なものは自由に複数設定いただいて問題ないです。
+
+```	
+    - Azure Bot Service
+    - Internet Information Services
+    - ASP.NET
+    - ASP.NET Core
+    - Internet Explorer
+    - Microsoft Edge
+
+```
+
+ここで設定した内容がブログの下記のところに反映されます。
+
+![](./how-to-publish-your-article/how-to-publish-your-article_2021-05-17-22-11-09.png)
 
 ### アクセシビリティについて
 
@@ -194,6 +262,10 @@ Read more で記事を確認します。
 
 VSCode の Terminal 上で Ctrl + C を押して、 docker を終了させます。
 
+もしこの時点で修正を加えたい場合は、この状態でローカルレポジトリにある記事を編集してください。
+
+F5 で localhost 上のサーバーをリロードすれば、記事が更新されます。
+
 ## Commit your outcomes to git 
 
 記事を書き終えたら自分の成果を git に反映させます。
@@ -251,6 +323,33 @@ git log
 
 次はこのローカルレポジトリの内容をリモートレポジトリ、つまり github 側にも反映させます。 それが git push です。
 
+
+#### Commit by VSCode GUI Tool
+
+コマンドでコミットするのに不安がある場合は、以下の手順を行ってください。
+
+作成＆変更内容は、まず手元のローカル環境上に対して変更としてコミットし、その後 GitHub 環境へプッシュする必要があります。
+
+Visual Studio Code 上で [ソース管理] を開き、変更した内容について念のため確認します
+
+![](./how-to-publish-your-article/how-to-publish-your-article_2021-05-17-22-22-35.png)
+
+右上に表示されている [・・・] をクリックして、[すべてコミット] をクリックします
+
+![](./how-to-publish-your-article/how-to-publish-your-article_2021-05-17-22-22-54.png)
+
+下記のようなメッセージが表示された場合には [はい] を選択いただいて問題ありません。(※これは add されていないのですべて git add して、その後コミットするのと同意です)
+
+![](./how-to-publish-your-article/how-to-publish-your-article_2021-05-17-22-23-10.png)
+
+メッセージを入力して [Enter] キーを押下します (ここで入力された内容が GitHub にプッシュした場合に反映されます)
+
+![](./how-to-publish-your-article/how-to-publish-your-article_2021-05-17-22-24-03.png)
+
+コミット時にユーザー名の登録がないなどのエラーが発生した場合は、ターミナルで下記のように登録してみてください。
+
+![](./how-to-publish-your-article/how-to-publish-your-article_2021-05-17-22-24-17.png)
+
 以下の様にコマンドを実行してください。
 
 ### Push your commit and create a pull request
@@ -282,3 +381,9 @@ main にプッシュすると添削を待たずに自動的に記事が公開さ
 添削や書き直しが要求された場合は、Reviewer の言う通りにローカルレポジトリを修正し、git add . / git commit -m "\< comment \>" をして再度 push を行い、pull request を送ってください。
 
 pull request が merge され main のブランチに自分の記事が記録されると、github action によって 1 分ほど待てば自動的に記事が https://jpdsi.github.io/blog に投稿されます。
+
+#### Push by VSCode GUI Tool
+
+プッシュは、GUI からはコミットしたときと同様に、右上に表示されている [・・・] をクリックして、[プッシュ] をクリックします
+
+![](./how-to-publish-your-article/how-to-publish-your-article_2021-05-17-22-26-14.png)
