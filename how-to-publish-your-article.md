@@ -166,6 +166,13 @@ Ctrl + shift + P でコマンドパレットを開き、\[Open Preview to the Si
 
 ![](./how-to-publish-your-article/how-to-publish-your-article_2021-05-16-23-21-04.png)
 
+*画像の注釈ですが、本当はもう少しどういう意味の図なのかを示す文言の方がよいですね。例として、以下のページの注釈はとてもよいです。*
+
+https://jpdsi.github.io/blog/web-apps/GrpcChatOnAspNetCore/ より:
+
+![](./how-to-publish-your-article/how-to-publish-your-article_2021-05-18-10-49-48.png)
+
+
 **画像のファイル名は英数字とハイフンやアンダーバーなどの一部特殊文字のみにする必要があります。**
 
 ### ヘッダーについて
