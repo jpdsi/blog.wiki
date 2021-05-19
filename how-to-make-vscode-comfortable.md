@@ -2,15 +2,15 @@
 
 画像を貼るのが大変なときは、これをいれてみてください。
 
-![](./how-to-make-vscode-comfortably/how-to-make-vscode-comfortably_2021-05-19-22-30-19.png)
+![](./how-to-make-vscode-comfortable/how-to-make-vscode-comfortable_2021-05-19-22-30-19.png)
 
 入れたら [Ctrl + Shift + P] でコマンドパレットを開きます。
 
 Preferences: Open Setting (JSON) を開きます。
 
-![](./how-to-make-vscode-comfortably/how-to-make-vscode-comfortably_2021-05-19-22-30-54.png)
+![](./how-to-make-vscode-comfortable/how-to-make-vscode-comfortable_2021-05-19-22-30-54.png)
 
-おおきな {} の JSON の設定の項目に以下を登録してください。
+おおきな { } の JSON の設定の項目に以下を登録してください。
 
 ```
     "pasteImage.namePrefix": "${currentFileNameWithoutExt}_",
@@ -20,7 +20,7 @@ Preferences: Open Setting (JSON) を開きます。
     "pasteImage.filePathConfirmInputBoxMode":"onlyName"
 ```
 
-![](./how-to-make-vscode-comfortably/how-to-make-vscode-comfortably_2021-05-19-22-35-03.png)
+![](./how-to-make-vscode-comfortable/how-to-make-vscode-comfortable_2021-05-19-22-35-03.png)
 
 こうするとコピーした画像などを [ctl + alt + V] で マークダウン中に貼り付けることができます。
 
