@@ -22,3 +22,19 @@ _config.yaml には以下のようにしてください。
 ○ root: /blog
 × root: /blog/
 ```
+
+## docker compose up しようとしたら、open //./pipe/docker_engine: The system cannot find the file specified. が出た。
+
+```
+docker compose up
+error during connect: This error may indicate that the docker daemon is not running.: Get "http://%2F%2F.%2Fpipe%2Fdocker_engine/v1.24/containers/json?all=1&filters=%7B%22label%22%3A%7B%22com.docker.compose.project%3Dblog%22%3Atrue%7D%7D&limit=0": open //./pipe/docker_engine: The system cannot find the file specified.
+```
+
+Docker のアプリを起動してみてください。
+
+以下抜粋です。
+https://github.com/docker/for-win/issues/1738
+
+```
+This is general connectivity error to the service. Most likely related to desktop app not being running. So make sure it's in the tray icon up and running, otherwise restart it. Otherwise, check the firewall and antivirus for any block rules.
+```
