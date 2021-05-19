@@ -38,3 +38,12 @@ https://github.com/docker/for-win/issues/1738
 ```
 This is general connectivity error to the service. Most likely related to desktop app not being running. So make sure it's in the tray icon up and running, otherwise restart it. Otherwise, check the firewall and antivirus for any block rules.
 ```
+
+## ブランチ作業中に github の方に誰かが push したので作業ブランチが古くなっちゃった
+
+```
+git fetch origin
+git merge origin/master
+```
+
+を実行してください。
