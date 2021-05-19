@@ -30,7 +30,7 @@ docker compose up
 error during connect: This error may indicate that the docker daemon is not running.: Get "http://%2F%2F.%2Fpipe%2Fdocker_engine/v1.24/containers/json?all=1&filters=%7B%22label%22%3A%7B%22com.docker.compose.project%3Dblog%22%3Atrue%7D%7D&limit=0": open //./pipe/docker_engine: The system cannot find the file specified.
 ```
 
-Docker のアプリを起動してみてください。
+Windows にインストールした Docker のアプリを起動してみてください。
 
 以下抜粋です。
 https://github.com/docker/for-win/issues/1738
