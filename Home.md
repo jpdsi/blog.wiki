@@ -4,4 +4,4 @@ jpdsi/blog wiki へようこそ！
 
 ブログの公開までいろいろ詰まった！ そんな時は [If you stack with problems](https://github.com/jpdsi/blog/wiki/if-you-stack-with-problems) をご確認ください。
 
-ブログをもっと楽に書きたい！ そんなときは [How to make VSCode comfortable]() をご確認ください。
+ブログをもっと楽に書きたい！ そんなときは [How to make VSCode comfortable](https://github.com/jpdsi/blog/wiki/how-to-make-vscode-comfortable) をご確認ください。
