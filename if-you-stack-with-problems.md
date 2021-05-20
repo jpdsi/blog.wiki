@@ -43,7 +43,7 @@ This is general connectivity error to the service. Most likely related to deskto
 
 ```
 git fetch origin
-git merge origin/master
+git merge origin/main
 ```
 
 を実行してください。
