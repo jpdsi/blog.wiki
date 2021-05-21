@@ -1,3 +1,12 @@
+## 目次
+
+- [目次](#%E7%9B%AE%E6%AC%A1)
+- [PasteImage](#PasteImage)
+- [Markdown All in One](#Markdown-All-in-One)
+  - [インストール方法](#%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E6%96%B9%E6%B3%95)
+  - [目次の自動生成](#%E7%9B%AE%E6%AC%A1%E3%81%AE%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90)
+  - [ヘッダーの連番数字化](#%E3%83%98%E3%83%83%E3%83%80%E3%83%BC%E3%81%AE%E9%80%A3%E7%95%AA%E6%95%B0%E5%AD%97%E5%8C%96)
+
 ## PasteImage
 
 画像を貼るのが大変なときは、これをいれてみてください。
@@ -31,3 +40,67 @@ Preferences: Open Setting (JSON) を開きます。
 Windows + Shift + P でコピー、ペイントで編集、コピーして ctrl + alt + V で貼り付け、流れ作業でマークダウンに画像を貼れるようになります。
 
 ※ 画像の説明 \!\[<画像説明>\] の部分はもともと空欄ですので、きちんとした記事の場合はちゃんと書きましょう。
+
+## Markdown All in One
+
+- 目次(Table Of Contents)の自動生成
+- ヘッダーの連番数字化
+
+などなど色々できちゃいます。
+
+### インストール方法
+
+アイコンをクリックして markdown で検索し、インストールします。
+
+![](./how-to-make-vscode-comfortable/how-to-make-vscode-comfortable_2021-05-22-03-55-06.png)
+
+### 目次の自動生成
+
+コマンドパレットを開き、 setting を検索します。
+[Preferences: Open Settings (JSON)] クリックし、JSON ファイルを開いたら \{ \} の中に以下の記述を行います
+
+```json
+    "markdown.extension.toc.downcaseLink": false,
+    "markdown.extension.toc.slugifyMode": "vscode",
+```
+
+![](./how-to-make-vscode-comfortable/how-to-make-vscode-comfortable_2021-05-22-03-56-42.png)
+
+これで Markdown 中に目次を入力したいところに合わせ、[Ctrl + Shift + P] でコマンドパレットを開き、[Markdown All in One:Create Table of Contents] で目次を作成します。
+
+![](./how-to-make-vscode-comfortable/how-to-make-vscode-comfortable_2021-05-22-04-03-50.png)
+
+
+デフォルトだとすべてのヘッダーの目次を作成してしまうので、
+以下のコマンドで x から y までのヘッダーのみ取得するように指定可能です。
+
+```json
+    "markdown.extension.toc.levels":"x..y"
+例: "markdown.extension.toc.levels":"1..3"
+```
+
+例であれば \#\<h1 ヘッダー\> から \#\#\#\<h3 ヘッダー\> までのリンクを目次に作成します。
+
+また 上の 1..3 の設定を仮にしたとしても、 \##<h2 ヘッダー> のみを目次に作成したくないとします。
+
+例えば、\#\#目次 などを、目次の項目の中に入れたくありません。
+
+![](./how-to-make-vscode-comfortable/how-to-make-vscode-comfortable_2021-05-22-04-08-59.png)
+
+そういう時は目次から消したいヘッダーに \<\!\-\- omit in toc \-\-\> を記述してください。
+
+```markdown
+## 目次 <!-- omit in toc -->
+```
+
+すると、以下のように設定した項目が消えます。
+
+![](./how-to-make-vscode-comfortable/how-to-make-vscode-comfortable_2021-05-22-04-10-52.png)
+
+
+### ヘッダーの連番数字化
+
+[Crtl + Shift + P] でコマンドパレットを開き、[Markdown All in One: Add/Update section numbers] を実行します。
+
+![](./how-to-make-vscode-comfortable/how-to-make-vscode-comfortable_2021-05-22-04-13-39.png)
+
