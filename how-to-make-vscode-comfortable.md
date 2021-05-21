@@ -1,6 +1,5 @@
-## 目次
+## 目次<!-- omit in toc -->
 
-- [目次](#%E7%9B%AE%E6%AC%A1)
 - [PasteImage](#PasteImage)
 - [Markdown All in One](#Markdown-All-in-One)
   - [インストール方法](#%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E6%96%B9%E6%B3%95)
