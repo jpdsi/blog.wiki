@@ -102,4 +102,3 @@ Windows + Shift + P でコピー、ペイントで編集、コピーして ctrl 
 [Crtl + Shift + P] でコマンドパレットを開き、[Markdown All in One: Add/Update section numbers] を実行します。
 
 ![](./how-to-make-vscode-comfortable/how-to-make-vscode-comfortable_2021-05-22-04-13-39.png)
-
