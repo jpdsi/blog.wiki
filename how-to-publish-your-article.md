@@ -1,4 +1,28 @@
-# Prerequisites 
+# 目次<!-- omit in toc -->
+
+- [前提条件](#%E5%89%8D%E6%8F%90%E6%9D%A1%E4%BB%B6)
+- [記事作成手順](#%E8%A8%98%E4%BA%8B%E4%BD%9C%E6%88%90%E6%89%8B%E9%A0%86)
+	- [Github のレポジトリをコピー](#Github-%E3%81%AE%E3%83%AC%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E3%82%92%E3%82%B3%E3%83%94%E3%83%BC)
+		- [すでに新しいデザインのレポジトリがローカルにある場合](#%E3%81%99%E3%81%A7%E3%81%AB%E6%96%B0%E3%81%97%E3%81%84%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E3%81%AE%E3%83%AC%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E3%81%8C%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E3%81%AB%E3%81%82%E3%82%8B%E5%A0%B4%E5%90%88)
+		- [レポジトリがローカルにない場合](#%E3%83%AC%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E3%81%8C%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E3%81%AB%E3%81%AA%E3%81%84%E5%A0%B4%E5%90%88)
+	- [作業用ブランチに移動](#%E4%BD%9C%E6%A5%AD%E7%94%A8%E3%83%96%E3%83%A9%E3%83%B3%E3%83%81%E3%81%AB%E7%A7%BB%E5%8B%95)
+	- [マークダウンのシンタックスについて](#%E3%83%9E%E3%83%BC%E3%82%AF%E3%83%80%E3%82%A6%E3%83%B3%E3%81%AE%E3%82%B7%E3%83%B3%E3%82%BF%E3%83%83%E3%82%AF%E3%82%B9%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
+	- [記事作成の際の注意点について](#%E8%A8%98%E4%BA%8B%E4%BD%9C%E6%88%90%E3%81%AE%E9%9A%9B%E3%81%AE%E6%B3%A8%E6%84%8F%E7%82%B9%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
+		- [注意点](#%E6%B3%A8%E6%84%8F%E7%82%B9)
+		- [アクセシビリティ観点](#%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B7%E3%83%93%E3%83%AA%E3%83%86%E3%82%A3%E8%A6%B3%E7%82%B9)
+		- [画像について](#%E7%94%BB%E5%83%8F%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
+		- [ヘッダーについて](#%E3%83%98%E3%83%83%E3%83%80%E3%83%BC%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
+		- [アクセシビリティについて](#%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B7%E3%83%93%E3%83%AA%E3%83%86%E3%82%A3%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
+		- [命名規則について](#%E5%91%BD%E5%90%8D%E8%A6%8F%E5%89%87%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
+		- [フッターについて](#%E3%83%95%E3%83%83%E3%82%BF%E3%83%BC%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
+		- [その他](#%E3%81%9D%E3%81%AE%E4%BB%96)
+	- [記事の確認](#%E8%A8%98%E4%BA%8B%E3%81%AE%E7%A2%BA%E8%AA%8D)
+	- [作成した記事をコミット](#%E4%BD%9C%E6%88%90%E3%81%97%E3%81%9F%E8%A8%98%E4%BA%8B%E3%82%92%E3%82%B3%E3%83%9F%E3%83%83%E3%83%88)
+		- [VSCode の GUI からコミットする場合](#VSCode-%E3%81%AE-GUI-%E3%81%8B%E3%82%89%E3%82%B3%E3%83%9F%E3%83%83%E3%83%88%E3%81%99%E3%82%8B%E5%A0%B4%E5%90%88)
+	- [コミットを push してリモートレポジトリに反映させる](#%E3%82%B3%E3%83%9F%E3%83%83%E3%83%88%E3%82%92-push-%E3%81%97%E3%81%A6%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E3%83%AC%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E3%81%AB%E5%8F%8D%E6%98%A0%E3%81%95%E3%81%9B%E3%82%8B)
+		- [VSCode の GUI で push するには](#VSCode-%E3%81%AE-GUI-%E3%81%A7-push-%E3%81%99%E3%82%8B%E3%81%AB%E3%81%AF)
+
+# 前提条件
 
 GitHub Blog で利用しているツールは下記のとおりです。
 ダウンロード必須になりますので、それぞれのリンクからダウンロードしてください。
@@ -19,9 +43,11 @@ GitHub アカウントが作成できましたら管理者にお知らせくだ�
 https://docs.opensource.microsoft.com/tools/github/index.html
 
 
-# Walkthrough to article publication
+# 記事作成手順
 
-## If you already have a new repository in hand
+## Github のレポジトリをコピー
+
+### すでに新しいデザインのレポジトリがローカルにある場合
 
 もしすでに一回この手順通りに行い手元に新しいデザインの blog レポジトリが手元にある場合は クローンではなくプルしてください。
 
@@ -30,6 +56,8 @@ https://docs.opensource.microsoft.com/tools/github/index.html
 ```
 git pull 
 ```
+
+#### GUI で行う場合
 
 または以下の手順にしたがってください。
 
@@ -49,7 +77,7 @@ GitHub 上のリポジトリと同期されたことを確認します
 git submodule update -i
 ```
 
-## clone the blog
+### レポジトリがローカルにない場合
 
 まずはブログ記事をクローンします。
 
@@ -82,7 +110,7 @@ git clone https://github.com/jpdsi/blog.git
 git submodule update -i
 ```
 
-## Check out to your work branch
+## 作業用ブランチに移動
 
 現在はリモートレポジトリと全く同一のファイルを持っています。  
 ここからブログを作成していくのですが、重要なのが一回自分の作業用ブランチに移ります。
@@ -123,7 +151,7 @@ general を 除いて jpdsi のサポート範囲として 3 つのフォルダ�
 
 ![](./how-to-publish-your-article/how-to-publish-your-article_2021-05-16-22-53-47.png)
 
-## Markdown syntax
+## マークダウンのシンタックスについて
 
 markdown についてはインターネット上に情報がたくさんありますため探していただけると幸いです。
 - https://keijirotanabe.github.io/blog/2017/02/04/markdown/
@@ -135,16 +163,16 @@ Ctrl + shift + P でコマンドパレットを開き、\[Open Preview to the Si
 
 ![](./how-to-publish-your-article/how-to-publish-your-article_2021-05-17-22-07-00.png)
 
-## Points to note when writing articles
+## 記事作成の際の注意点について
 
-注意点:
+### 注意点
 
 - 画像はファイル名のフォルダをマークダウンと同じ階層に作成する
 - マークダウン中の画像のファイルのパスは ./\<markdown 名\>/<画像ファイル名>.png など相対パスにする
 - 画像のファイル名は必ず英数字のみにする
 - ヘッダーのタグや作成日を適切に設定する
 
-アクセシビリティ観点:
+### アクセシビリティ観点
 
 - MDのタイトルは小文字、文字間はハイフンでつなぐ (例: 正 ie-mode-faq   誤 ie-mode-FAQ, IEModeFaq)
 - ピクチャの名前は \!\[\<説明書き\>\]\(\<リンク\>\)  のような感じで説明書きをちゃんと書いておく
@@ -238,9 +266,11 @@ https://jpdsi.github.io/blog/web-apps/GrpcChatOnAspNetCore/ より:
 
 ### その他
 
-マークダウンの書き方や VSCode で導入すべき Extension などについては別途まとめる予定。Github の導入なども
+ブログの公開までいろいろ詰まった！ そんな時は [If you stack with problems](https://github.com/jpdsi/blog/wiki/if-you-stack-with-problems) をご確認ください。
 
-## Check your article
+ブログをもっと楽に書きたい！ そんなときは [How to make VSCode comfortable](https://github.com/jpdsi/blog/wiki/how-to-make-vscode-comfortable) をご確認ください。
+
+## 記事の確認
 
 記事を書き終えたら、ローカル環境で記事が問題ないか確認します。
 
@@ -273,7 +303,7 @@ VSCode の Terminal 上で Ctrl + C を押して、 docker を終了させます
 
 F5 で localhost 上のサーバーをリロードすれば、記事が更新されます。
 
-## Commit your outcomes to git 
+## 作成した記事をコミット
 
 記事を書き終えたら自分の成果を git に反映させます。
 現在は自分用のブランチにいることを確認します。
@@ -330,8 +360,7 @@ git log
 
 次はこのローカルレポジトリの内容をリモートレポジトリ、つまり github 側にも反映させます。 それが git push です。
 
-
-#### Commit by VSCode GUI Tool
+### VSCode の GUI からコミットする場合
 
 コマンドでコミットするのに不安がある場合は、以下の手順を行ってください。
 
@@ -359,7 +388,7 @@ Visual Studio Code 上で [ソース管理] を開き、変更した内容につ
 
 以下の様にコマンドを実行してください。
 
-### Push your commit and create a pull request
+## コミットを push してリモートレポジトリに反映させる
 
 ```
 git push origin <branch名>
@@ -389,7 +418,7 @@ main にプッシュすると添削を待たずに自動的に記事が公開さ
 
 pull request が merge され main のブランチに自分の記事が記録されると、github action によって 1 分ほど待てば自動的に記事が https://jpdsi.github.io/blog に投稿されます。
 
-#### Push by VSCode GUI Tool
+### VSCode の GUI で push するには
 
 プッシュは、GUI からはコミットしたときと同様に、右上に表示されている [・・・] をクリックして、[プッシュ] をクリックします
 
