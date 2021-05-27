@@ -6,6 +6,7 @@
 - [blog を main に push したけど GithubPages でずっと 404 が表示される](#blog-%E3%82%92-main-%E3%81%AB-push-%E3%81%97%E3%81%9F%E3%81%91%E3%81%A9-GithubPages-%E3%81%A7%E3%81%9A%E3%81%A3%E3%81%A8-404-%E3%81%8C%E8%A1%A8%E7%A4%BA%E3%81%95%E3%82%8C%E3%82%8B)
 - [docker compose up しようとしたら、open //./pipe/docker_engine: The system cannot find the file specified. が出た。](#docker-compose-up-%E3%81%97%E3%82%88%E3%81%86%E3%81%A8%E3%81%97%E3%81%9F%E3%82%89open-pipedockerengine-The-system-cannot-find-the-file-specified-%E3%81%8C%E5%87%BA%E3%81%9F)
 - [ブランチ作業中に github の方に誰かが push したので作業ブランチが古くなっちゃった](#%E3%83%96%E3%83%A9%E3%83%B3%E3%83%81%E4%BD%9C%E6%A5%AD%E4%B8%AD%E3%81%AB-github-%E3%81%AE%E6%96%B9%E3%81%AB%E8%AA%B0%E3%81%8B%E3%81%8C-push-%E3%81%97%E3%81%9F%E3%81%AE%E3%81%A7%E4%BD%9C%E6%A5%AD%E3%83%96%E3%83%A9%E3%83%B3%E3%83%81%E3%81%8C%E5%8F%A4%E3%81%8F%E3%81%AA%E3%81%A3%E3%81%A1%E3%82%83%E3%81%A3%E3%81%9F)
+- [docker compose up で npx gulp で npm ERR! が出た](#docker-compose-up-%E3%81%A7-npx-gulp-%E3%81%A7-npm-ERR-%E3%81%8C%E5%87%BA%E3%81%9F)
 
 ## 画像が VSCode では見れるけど、Docker compose up した時に見れない
 
@@ -61,3 +62,40 @@ git merge origin/main
 ```
 
 を実行してください。
+
+## docker compose up で npx gulp で npm ERR! が出た
+
+```
+blog_1  | [07:23:49] 'watchFiles' errored after 1.01 s
+blog_1  | [07:23:49] Error: no parsers registered for: "](."
+blog_1  |     at parse (/blog/node_modules/snapdragon/lib/parser.js:473:15)
+blog_1  |     at Parser.parse (/blog/node_modules/snapdragon/lib/parser.js:477:24)
+blog_1  |     at Snapdragon.parse (/blog/node_modules/snapdragon/index.js:122:28)
+blog_1  |     at Snapdragon.<anonymous> (/blog/node_modules/braces/lib/braces.js:40:45)
+blog_1  |     at Braces.parse (/blog/node_modules/braces/lib/braces.js:66:26)
+blog_1  |     at Braces.expand (/blog/node_modules/braces/lib/braces.js:87:18)
+blog_1  |     at create (/blog/node_modules/braces/index.js:142:15)
+blog_1  |     at memoize (/blog/node_modules/braces/index.js:298:13)
+blog_1  |     at Function.braces.create (/blog/node_modules/braces/index.js:165:10)
+blog_1  |     at Function.braces.expand (/blog/node_modules/braces/index.js:81:17)
+blog_1  |     at getDirParts (/blog/node_modules/chokidar/index.js:435:31)
+blog_1  |     at FSWatcher.<anonymous> (/blog/node_modules/chokidar/index.js:452:24)
+blog_1  |     at /blog/node_modules/readdirp/readdirp.js:220:72
+blog_1  |     at Array.filter (<anonymous>)
+blog_1  | npm ERR! code ELIFECYCLE
+blog_1  | npm ERR! errno 1
+blog_1  | npm ERR! blog-build-tools@0.1.2 start: `npx gulp`
+blog_1  | npm ERR! Exit status 1
+blog_1  | npm ERR!
+blog_1  | npm ERR! Failed at the blog-build-tools@0.1.2 start script.
+blog_1  | npm ERR! This is probably not a problem with npm. There is likely additional logging output above.
+blog_1  |
+blog_1  | npm ERR! A complete log of this run can be found in:
+blog_1  | npm ERR!     /root/.npm/_logs/2021-05-22T07_23_49_967Z-debug.log
+blog_1 exited with code 1
+```
+
+なんかの拍子にフォルダに ![] とかがついてました。。。
+フォルダやファイルの命名規則は注意が必要です。
+
+![](./if-you-stack-with-problems/if-you-stack-with-problems_2021-05-24-02-56-57.png)

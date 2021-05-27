@@ -6,6 +6,7 @@
   - [事前手順](#%E4%BA%8B%E5%89%8D%E6%89%8B%E9%A0%86)
   - [A. 修正してほしいレビューコメントがある場合](#A-%E4%BF%AE%E6%AD%A3%E3%81%97%E3%81%A6%E3%81%BB%E3%81%97%E3%81%84%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%81%8C%E3%81%82%E3%82%8B%E5%A0%B4%E5%90%88)
   - [B. 修正はなく LGTM の場合](#B-%E4%BF%AE%E6%AD%A3%E3%81%AF%E3%81%AA%E3%81%8F-LGTM-%E3%81%AE%E5%A0%B4%E5%90%88)
+  - [記事作成者がレビューコメントを受けた後](#%E8%A8%98%E4%BA%8B%E4%BD%9C%E6%88%90%E8%80%85%E3%81%8C%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%82%92%E5%8F%97%E3%81%91%E3%81%9F%E5%BE%8C)
 
 # 前提条件
 
@@ -51,3 +52,14 @@ git checkout remotes/origin/frebdump
 ## B. 修正はなく LGTM の場合
 コメントを残しつつ、Approve を選択し、[Submit changes] を押します。
 ![Approve](./how-to-review-article/how-to-review-article_2021-05-26-20-57-44.png)
+
+
+## 記事作成者がレビューコメントを受けた後
+
+コメントを確認しつつ、再度手元のブランチで修正を行います。 (もし相手がブランチにコミットしていた場合は、git pull してください)
+修正後、git push origin \<branch\> で再度プッシュすると、自動的にプルリクのコミットが新しくなります。
+
+
+![](./how-to-review-article/how-to-review-article_2021-05-27-15-58-02.png)
+
+再度、assignees や reviewer に確認をお願いしましょう。
