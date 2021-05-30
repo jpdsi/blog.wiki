@@ -2,9 +2,9 @@
 
 - [PasteImage](#PasteImage)
 - [Markdown All in One](#Markdown-All-in-One)
-  - [インストール方法](#%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E6%96%B9%E6%B3%95)
-  - [目次の自動生成](#%E7%9B%AE%E6%AC%A1%E3%81%AE%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90)
-  - [ヘッダーの連番数字化](#%E3%83%98%E3%83%83%E3%83%80%E3%83%BC%E3%81%AE%E9%80%A3%E7%95%AA%E6%95%B0%E5%AD%97%E5%8C%96)
+  - [インストール方法](#インストール方法)
+  - [目次の自動生成](#目次の自動生成)
+  - [ヘッダーの連番数字化](#ヘッダーの連番数字化)
 
 ## PasteImage
 
@@ -60,12 +60,14 @@ Windows + Shift + P でコピー、ペイントで編集、コピーして ctrl 
 
 ```json
     "markdown.extension.toc.downcaseLink": false,
-    "markdown.extension.toc.slugifyMode": "vscode",
+    "markdown.extension.toc.slugifyMode": "gitea",
 ```
 
-![](./how-to-make-vscode-comfortable/how-to-make-vscode-comfortable_2021-05-22-03-56-42.png)
+![](./how-to-make-vscode-comfortable/how-to-make-vscode-comfortable_2021-05-30-23-01-02.png)
 
 これで Markdown 中に目次を入力したいところに合わせ、[Ctrl + Shift + P] でコマンドパレットを開き、[Markdown All in One:Create Table of Contents] で目次を作成します。
+
+※ 注意として、もともと "markdown.extension.toc.slugifyMode" : "vscode" にしていたのですが、記事をパブリッシュすると 1.1 などの h2 レベルのヘッダーへの移動がうまくいかなかったため、 "gitea" にしてあります。 "gitea" の場合は、**VSCode だと h2 レベル以下のヘッダーは1.1 のようにナンバリングしてあると移動しません。ただし記事としてパブリッシュすると問題なくリンクできます。**
 
 ![](./how-to-make-vscode-comfortable/how-to-make-vscode-comfortable_2021-05-22-04-03-50.png)
 
